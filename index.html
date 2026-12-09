@@ -236,6 +236,8 @@ a{color:var(--sky)}
 .amel{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .amel span{font-size:16px;padding:3px 10px;border-radius:99px;background:light-dark(#dff3ea,#1e4a3c);color:light-dark(#1d6b4f,#8fe0c2);font-weight:700}
 .ame p{margin:8px 0 0;font-size:16px;color:var(--soft)}
+[hidden]{display:none!important}
+.cart li.empty{display:block;padding:12px 0;font-size:17px;line-height:1.6}
 .empty{font-size:16px;color:var(--soft);font-style:italic}
 </style>
 
@@ -837,8 +839,8 @@ function renderGroup(){
   <input id="gCode" placeholder="或輸入 6 碼邀請碼加入" maxlength="6" style="text-transform:uppercase"><button class="btn" id="joinBtn">加入</button>`}</div>`;
 }
 function renderCart(){
- if(grp){$('cart').innerHTML=items.length?items.map(it=>`<li class="${it.bought?'done':''}"><button class="chk" data-buy="${it.id}" aria-pressed="${!!it.bought}" aria-label="買好了">✓</button><span class="txt"><b>${esc(it.label)}</b><br><span class="who">${esc(it.spot)}｜${esc(it.added_by)} 想買${it.bought?'｜'+esc(it.bought_by)+' 已買':''}</span></span><button class="del" data-del="${it.id}">移除</button></li>`).join(''):'<li class="empty">清單是空的，去行程裡按愛心吧！</li>';return}
- $('cart').innerHTML=favs.length?favs.map(k=>{const [pid,n,i]=k.split('|');const p=SPOTS[+pid];return `<li><span></span><span class="txt"><b>${esc(n)}</b>｜${esc(i)}<br><span class="who">${esc(p?p.n:'')}</span></span><button class="del" data-k="${esc(k)}">移除</button></li>`}).join(''):'<li class="empty">還沒有收藏，去每日行程裡按愛心吧！</li>';
+ if(grp){$('cart').innerHTML=items.length?items.map(it=>`<li class="${it.bought?'done':''}"><button class="chk" data-buy="${it.id}" aria-pressed="${!!it.bought}" aria-label="買好了">✓</button><span class="txt"><b>${esc(it.label)}</b><br><span class="who">${esc(it.spot)}｜${esc(it.added_by)} 想買${it.bought?'｜'+esc(it.bought_by)+' 已買':''}</span></span><button class="del" data-del="${it.id}">移除</button></li>`).join(''):'<li class="empty">清單是空的，到上方「購物建議」按愛心</li>';return}
+ $('cart').innerHTML=favs.length?favs.map(k=>{const [pid,n,i]=k.split('|');const p=SPOTS[+pid];return `<li><span></span><span class="txt"><b>${esc(n)}</b>｜${esc(i)}<br><span class="who">${esc(p?p.n:'')}</span></span><button class="del" data-k="${esc(k)}">移除</button></li>`}).join(''):'<li class="empty">還沒有收藏，到上方「購物建議」按愛心</li>';
 }
 async function loadGroup(quiet){if(!grp)return;
  try{members=await sb(`trip_members?code=eq.${grp.code}&order=created_at`)||[];items=await sb(`trip_items?code=eq.${grp.code}&order=created_at`)||[];renderGroup();renderCart();renderShop()}
