@@ -244,6 +244,24 @@ a{color:var(--sky)}
 .fab.hint .fabl{opacity:1}
 @media (hover:hover){.fabb:hover .fabl{opacity:1}}
 .cart li.empty{display:block;padding:12px 0;font-size:17px;line-height:1.6}
+.sbox{margin-top:10px;padding:10px;border-radius:14px;background:light-dark(#f6f9fc,#1f304d)}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.shead h4{margin:0;font-size:18px;line-height:1.3}
+.shead .acts{margin:0;padding:0;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{background:var(--paper);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line)}
+.ttop{display:flex;justify-content:space-between;align-items:flex-start}
+.tile .pic{width:52px;height:52px;border-radius:10px}
+.tile .pic>svg{width:44px;height:44px}
+.tile .pic .badge{width:22px;height:22px;right:-5px;bottom:-5px}
+.tile .pic .badge svg{width:13px;height:13px}
+.tile .fav{width:40px;height:40px}
+.tit{margin:4px 0 0;font-size:16px;font-weight:700;line-height:1.4}
+.ttip{margin:0;font-size:14px;color:var(--soft);line-height:1.4}
+.tile .flag{align-self:flex-start;font-size:14px}
+.tph{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:2px 10px;border-radius:99px;background:#d9426e;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+.tph svg{width:18px;height:18px}
 .empty{font-size:16px;color:var(--soft);font-style:italic}
 </style>
 
@@ -480,11 +498,11 @@ const S={
 };
 
 const DAYS=[
- {date:'2026-12-11',lab:'12/11',wd:'五',title:'抵達北海道・登別溫泉鄉',wx:'w-cloud',temp:'-1° / -7°',wxt:'多雲時晴',wxn:'千歲・札幌一帶預報，降雪機率約 40%；登別靠海會比較暖一點。',wxl:'https://weathernews.jp/onebox/tenki/dounan/01230/week.html',meals:['自理（台灣出發）', '機上享用或自理', '飯店內迎賓海鮮自助餐'],ps:'',meal:'早 ✕｜午 機上｜晚 飯店海鮮自助餐',fl:['JX850','去程・星宇航空\n桃園 09:15 → 千歲 14:05\n06:45 桃園一航 星宇第六櫃台集合']},
- {date:'2026-12-12',lab:'12/12',wd:'六',title:'地獄谷・企鵝遊行・函館千萬夜景',wx:'w-sunc',temp:'4° / 0°',wxt:'晴時多雲',wxn:'函館預報，降雨機率 30%。函館山上風大，夜景纜車記得戴手套和帽子。',wxl:'https://tenki.jp/forecast/1/4/2300/1202/10days.html',meals:['飯店內早餐', '園區內日式壽喜燒（肉品、蔬菜吃到飽）＋螃蟹陶板燒', '和洋百匯自助餐＋長腳蟹、帆立貝吃到飽，或日式御膳料理'],ps:'尼克斯海洋公園若休館，改去登別伊達時代村。冬季函館山禁止車輛上山，纜車若因天候或維修停駛，無法看夜景，每人退 ¥1,500。',meal:'早｜午｜晚 皆含'},
- {date:'2026-12-13',lab:'12/13',wd:'日',title:'五稜郭・函館朝市・北極星列車・洞爺湖',wx:'w-sunc',temp:'3° / -1°',wxt:'晴轉多雲',wxn:'函館預報，降雨機率 30%；洞爺湖晚上會更冷。',wxl:'https://weathernews.jp/onebox/tenki/dounan/01584/week.html',meals:['飯店內早餐', '石狩海鮮火鍋＋炸蝦天婦羅＋飲料', '北海道風味自助海鮮晚餐，或飯店內會席料理'],ps:'北極星列車若客滿，改搭洞爺湖遊船。',meal:'早｜午｜晚 皆含'},
- {date:'2026-12-14',lab:'12/14',wd:'一',title:'昭和新山・浪漫小樽・狸小路購物',wx:'w-snow',temp:'-1° / -7°',wxt:'陰天可能下雪',wxn:'札幌預報，各家降雪機率 40%–100% 不一。小樽坡道結冰，建議先買防滑鞋套。',wxl:'https://tenki.jp/forecast/1/2/1400/1100/10days.html',meals:['飯店內早餐', '日式香烤花魚定食＋炸天婦羅，或燒烤餐', '日式烤肉餐或涮涮鍋＋啤酒飲料無限暢飲，加贈長腳蟹、帝王蟹吃到飽；或螃蟹將軍懷石料理'],ps:'北菓樓夢不思議泡芙若缺貨，改送其他泡芙或甜點。',meal:'早｜午｜晚 皆含'},
- {date:'2026-12-15',lab:'12/15',wd:'二',title:'大通公園・白色戀人・Outlet・回家',wx:'w-snow',temp:'-2° / -8°',wxt:'多雲時有雪',wxn:'札幌預報，降雪機率 40%–70%。買東西要抓好時間。',wxl:'https://tenki.jp/forecast/1/2/1400/1100/10days.html',meals:['飯店內早餐', '日式定食或烤肉餐，或退費自選餐（¥2,000）', '機上享用或自理'],ps:'',meal:'早｜午 含｜晚 ✕',fl:['JX851','回程・星宇航空\n千歲 15:20 → 桃園 19:05\n約 13:15 前要到新千歲機場']}
+ {date:'2026-12-11',lab:'12/11',wd:'五',title:'抵達北海道・登別溫泉鄉',wx:'w-cloud',temp:'-1° / -7°',wxt:'多雲時晴',wtip:'登別靠海，比內陸暖一點。',wxn:'千歲・札幌一帶預報，降雪機率約 40%；登別靠海會比較暖一點。',wxl:'https://weathernews.jp/onebox/tenki/dounan/01230/week.html',meals:['自理（台灣出發）', '機上享用或自理', '飯店內迎賓海鮮自助餐'],ps:'',meal:'早 ✕｜午 機上｜晚 飯店海鮮自助餐',fl:['JX850','去程・星宇航空\n桃園 09:15 → 千歲 14:05\n06:45 桃園一航 星宇第六櫃台集合']},
+ {date:'2026-12-12',lab:'12/12',wd:'六',title:'地獄谷・企鵝遊行・函館千萬夜景',wx:'w-sunc',temp:'4° / 0°',wxt:'晴時多雲',wtip:'函館山上風大，夜景纜車記得戴手套和帽子。',wxn:'函館預報，降雨機率 30%。函館山上風大，夜景纜車記得戴手套和帽子。',wxl:'https://tenki.jp/forecast/1/4/2300/1202/10days.html',meals:['飯店內早餐', '園區內日式壽喜燒（肉品、蔬菜吃到飽）＋螃蟹陶板燒', '和洋百匯自助餐＋長腳蟹、帆立貝吃到飽，或日式御膳料理'],ps:'尼克斯海洋公園若休館，改去登別伊達時代村。冬季函館山禁止車輛上山，纜車若因天候或維修停駛，無法看夜景，每人退 ¥1,500。',meal:'早｜午｜晚 皆含'},
+ {date:'2026-12-13',lab:'12/13',wd:'日',title:'五稜郭・函館朝市・北極星列車・洞爺湖',wx:'w-sunc',temp:'3° / -1°',wxt:'晴轉多雲',wtip:'洞爺湖晚上會更冷。',wxn:'函館預報，降雨機率 30%；洞爺湖晚上會更冷。',wxl:'https://weathernews.jp/onebox/tenki/dounan/01584/week.html',meals:['飯店內早餐', '石狩海鮮火鍋＋炸蝦天婦羅＋飲料', '北海道風味自助海鮮晚餐，或飯店內會席料理'],ps:'北極星列車若客滿，改搭洞爺湖遊船。',meal:'早｜午｜晚 皆含'},
+ {date:'2026-12-14',lab:'12/14',wd:'一',title:'昭和新山・浪漫小樽・狸小路購物',wx:'w-snow',temp:'-1° / -7°',wxt:'陰天可能下雪',wtip:'小樽坡道結冰，建議先買防滑鞋套。',wxn:'札幌預報，各家降雪機率 40%–100% 不一。小樽坡道結冰，建議先買防滑鞋套。',wxl:'https://tenki.jp/forecast/1/2/1400/1100/10days.html',meals:['飯店內早餐', '日式香烤花魚定食＋炸天婦羅，或燒烤餐', '日式烤肉餐或涮涮鍋＋啤酒飲料無限暢飲，加贈長腳蟹、帝王蟹吃到飽；或螃蟹將軍懷石料理'],ps:'北菓樓夢不思議泡芙若缺貨，改送其他泡芙或甜點。',meal:'早｜午｜晚 皆含'},
+ {date:'2026-12-15',lab:'12/15',wd:'二',title:'大通公園・白色戀人・Outlet・回家',wx:'w-snow',temp:'-2° / -8°',wxt:'多雲時有雪',wtip:'買東西要抓好時間，15:20 起飛。',wxn:'札幌預報，降雪機率 40%–70%。買東西要抓好時間。',wxl:'https://tenki.jp/forecast/1/2/1400/1100/10days.html',meals:['飯店內早餐', '日式定食或烤肉餐，或退費自選餐（¥2,000）', '機上享用或自理'],ps:'',meal:'早｜午 含｜晚 ✕',fl:['JX851','回程・星宇航空\n千歲 15:20 → 桃園 19:05\n約 13:15 前要到新千歲機場']}
 ];
 const HOTELS=[
  {zh:'登別溫泉 Hotel Mahoroba',note:'行程表寫「馬可波羅」，電話對應的是這間',ame:['牙刷牙膏','刮鬍刀','洗髮精','沐浴乳','浴巾毛巾','浴衣','吹風機'],nob:'沒有潤髮乳、浴帽、睡衣（穿浴衣）',jp:'ホテルまほろば',addr:'北海道登別市登別温泉町65',tel:'0143-84-2211',cin:'14:00',cout:'10:00',
@@ -554,7 +572,8 @@ const SPOTS=[
  {d:3,t:'13:30',n:'小樽堺町通（北一硝子・北菓樓）',lat:43.1915,lng:141.0060,note:'贈送北菓樓夢不思議泡芙',shops:[
   {n:'北一硝子 三號館',c:'住',i:'彩色玻璃杯、油燈、玻璃小物',f:'ok',tip:'易碎，建議手提上機',s:'https://www.gltjp.com/zh-hant/catalog/directory/shop/hokkaido/2/'},
   {n:'北菓樓 小樽本館',c:'食',i:'開拓米菓（北海道米果），海鮮口味最熱賣',f:'ok',s:'https://uptogo.com.tw/美食/北海道米果/'},
-  {n:'LeTAO 本店',c:'食',i:'雙層起司蛋糕；本店限定蜂蜜奶油費南雪',f:'warn',tip:'起司蛋糕需冷凍，常溫的費南雪比較好帶',s:S.letao},
+  {n:'LeTAO 本店',c:'食',i:'雙層起司蛋糕 Double Fromage',f:'warn',tip:'需冷凍，可在機場買再帶走',s:S.letao},
+  {n:'LeTAO 本店',c:'食',i:'蜂蜜奶油費南雪（本店限定）',f:'ok',tip:'常溫好帶',s:S.letao},
   {n:'札幌農學校／堺町土產店',c:'育',i:'與北海道大學合作的牛奶餅乾，部分利潤回饋母校',f:'ok',s:'https://www.funliday.com/posts/?p=34823'}
  ]},
  {d:3,t:'14:30',n:'小樽音樂盒堂本館',lat:43.1890,lng:141.0080,note:'日本規模最大的音樂盒殿堂',shops:[
@@ -586,6 +605,8 @@ const SPOTS=[
  ]}
 ];
 
+const ADD={"5": [{"n": "函館洋菓子 Snaffle’s", "c": "食", "i": "招牌「起司歐姆蕾」，口感像舒芙蕾", "f": "warn", "tip": "需冷藏，建議當天吃", "s": "https://tabiiro.jp/kankou/article/hakodate-omiyage/"}, {"n": "函館洋菓子 Snaffle’s", "c": "食", "i": "蒸烤巧克力蛋糕", "f": "warn", "tip": "需冷藏", "s": "https://tabiiro.jp/kankou/article/hakodate-omiyage/"}, {"n": "Select Shop Cabin（BAY 函館）", "c": "食", "i": "五勝手屋圓筒羊羹，近 150 年老店，拉繩切著吃", "f": "ok", "tip": "", "s": "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e5%87%bd%e9%a4%a8%e6%b5%b7%e9%ae%ae%e5%b8%82%e5%a0%b4/"}, {"n": "Select Shop Cabin（BAY 函館）", "c": "食", "i": "修道院奶油餅乾，口味單純，長輩最愛", "f": "ok", "tip": "", "s": "https://uptogo.com.tw/?p=495135"}, {"n": "Select Shop Cabin（BAY 函館）", "c": "食", "i": "阿部商店真空烏賊飯（常溫）", "f": "ok", "tip": "水產加工品，非肉類", "s": "https://uptogo.com.tw/旅遊/函館有什麼可以買？/"}], "6": [{"n": "山頂商店", "c": "食", "i": "函館 RUSK 巧克力、抹茶、味噌等口味，可混搭", "f": "ok", "tip": "", "s": "https://www.gltjp.com/zh-hant/article/item/11687/"}], "8": [{"n": "King Bake 本店（五稜郭附近）", "c": "食", "i": "函館 RUSK 本店，可以先試吃再挑口味", "f": "ok", "tip": "時間不夠就在函館山買", "s": "https://www.gltjp.com/zh-hant/article/item/11687/"}], "9": [{"n": "朝市乾貨攤", "c": "食", "i": "乾貝柱、真昆布，實用又健康", "f": "ok", "tip": "乾燥加工品可帶", "s": "https://uptogo.com.tw/旅遊/函館朝市買什麼？/"}, {"n": "朝市土產店", "c": "食", "i": "美鈴濾掛式咖啡", "f": "ok", "tip": "", "s": "https://uptogo.com.tw/旅遊/函館有什麼可以買？/"}, {"n": "朝市水果攤", "c": "食", "i": "現切哈密瓜", "f": "eat", "tip": "生鮮水果不能帶回台", "s": "https://uptogo.com.tw/旅遊/函館朝市買什麼？/"}], "11": [{"n": "わかさいも本舗 洞爺湖本店", "c": "食", "i": "馬鈴薯冰淇淋", "f": "eat", "tip": "", "s": "https://www.bring-you.info/?p=287591"}], "13": [{"n": "六花亭 小樽運河店", "c": "食", "i": "草莓巧克力（白／黑），常溫約 35 天", "f": "ok", "tip": "", "s": "https://www.bring-you.info/?p=165740"}], "14": [{"n": "LeTAO 本店", "c": "食", "i": "Dolcina 四種起司鹹甜脆餅（本店限定）", "f": "ok", "tip": "", "s": "https://uptogo.com.tw/?p=1375336"}, {"n": "LeTAO 本店", "c": "食", "i": "大吉嶺紅茶巧克力 Royal Montagne", "f": "ok", "tip": "", "s": "https://today.line.me/tw/v2/article/JQ7o8q"}, {"n": "北菓樓 小樽本館", "c": "食", "i": "妖精之森年輪蛋糕", "f": "ok", "tip": "", "s": "https://today.line.me/tw/v2/article/JQ7o8q"}, {"n": "北菓樓 小樽本館", "c": "食", "i": "夢不思議泡芙，晚來會賣完", "f": "eat", "tip": "", "s": "https://today.line.me/tw/v2/article/JQ7o8q"}, {"n": "北菓樓 小樽本館", "c": "食", "i": "哈密瓜果凍", "f": "warn", "tip": "果凍只能託運", "s": "https://today.line.me/tw/v2/article/JQ7o8q"}, {"n": "吉伊卡哇專賣店（堺町通）", "c": "樂", "i": "2026 年 7 月新開，小樽限定玩偶與周邊", "f": "ok", "tip": "", "s": "https://www.hk01.com/%E6%97%85%E9%81%8A/60399015/"}, {"n": "米飛兔／史努比專賣店（堺町通）", "c": "樂", "i": "主題玩偶與小樽限定商品", "f": "ok", "tip": "", "s": "https://www.hk01.com/%E6%97%85%E9%81%8A/60399015/"}, {"n": "小樽浪漫館", "c": "住", "i": "玻璃擺飾、玻璃吊燈", "f": "ok", "tip": "易碎，建議手提", "s": "https://www.funtime.com.tw/blog/?p=47802"}], "17": [{"n": "MEGA 唐吉訶德 狸小路", "c": "住", "i": "太田胃散 A 錠（吃太多時的胃藥）", "f": "warn", "tip": "藥品每種最多 12 瓶", "s": "https://www.trvlogue.com/zh-Hant/sapporo-don-quijote-shopping"}, {"n": "札幌藥妝 狸小路 5 丁目店", "c": "食", "i": "北海道奶油醬燒干貝唇（下酒零食）", "f": "ok", "tip": "水產加工品", "s": "https://www.gltjp.com/zh-hant/article/item/21444/"}], "20": [{"n": "UGG", "c": "衣", "i": "羊毛雪靴，北海道雪地好穿", "f": "ok", "tip": "", "s": "https://matcha-jp.com/cn/3651?page=1"}, {"n": "COACH", "c": "衣", "i": "包包、皮夾，常見原價 5 折再打 7 折", "f": "ok", "tip": "", "s": "https://matcha-jp.com/tw/3651"}, {"n": "LE CREUSET", "c": "住", "i": "琺瑯鑄鐵鍋、琺瑯餐具", "f": "ok", "tip": "很重，放託運", "s": "https://matcha-jp.com/cn/3651?page=1"}, {"n": "Francfranc BAZAR", "c": "住", "i": "居家雜貨、餐具、衛浴小物", "f": "ok", "tip": "", "s": "https://matcha-jp.com/tw/3651"}], "21": [{"n": "Nouvel Berg LeTAO", "c": "食", "i": "機場限定「皇家蒙塔涅布朗尼」，大吉嶺紅茶香", "f": "ok", "tip": "國內線 2F", "s": "https://www.hokkaido-airports.com/zh-CHT/new-chitose/special/column/hokkaido-souvenir-exclusive/"}, {"n": "六花亭（國內線 2F）", "c": "食", "i": "蘭姆葡萄夾心餅（常溫約 9 天）", "f": "ok", "tip": "", "s": "https://www.bring-you.info/?p=165740"}, {"n": "六花亭（國內線 2F）", "c": "食", "i": "草莓巧克力，常溫約 35 天", "f": "ok", "tip": "", "s": "https://www.bring-you.info/?p=165740"}, {"n": "Calbee+", "c": "食", "i": "薯條三兄弟，北海道限定", "f": "ok", "tip": "", "s": "https://www.bring-you.info/?p=165740"}, {"n": "ROYCE'", "c": "食", "i": "生巧克力", "f": "warn", "tip": "需冷藏，機場有保冷袋", "s": "https://www.bring-you.info/?p=165740"}, {"n": "札幌千秋庵", "c": "食", "i": "山親爺奶油煎餅", "f": "ok", "tip": "", "s": "https://www.hokkaido-airports.com/zh-CHT/new-chitose/special/column/sapporo-souvenir-limited/"}]};
+for(const k in ADD)SPOTS[+k].shops.push(...ADD[k]);
 SPOTS.forEach((p,i)=>p.id=i);
 
 const QUICK=[['便利商店','コンビニ','小七、全家、羅森'],['7-11','セブンイレブン','ATM 可用台灣卡'],['藥妝店','ドラッグストア','藥品、暖暖包'],['廁所','トイレ','公共廁所'],['提款機','セブン銀行 ATM','領日幣'],['咖啡廳','カフェ','坐下休息'],['拉麵','ラーメン','暖暖身體'],['超市','スーパー','零食、飲料'],['唐吉訶德','ドン・キホーテ','什麼都有'],['醫院','病院','身體不舒服']];
@@ -643,7 +664,6 @@ function renderHotel(){
  $('hotelBody').innerHTML=`<h2>${i===t?'今晚住這裡':esc(DAYS[i].lab)+' 住這裡'}｜第 ${i+1} 晚</h2>
  <div class="jp" lang="ja">${esc(h.jp)}</div><div>${esc(h.zh)}<span class="muted">（${esc(h.note)}）</span></div>
  <div class="addr" lang="ja">${esc(h.addr)}</div>
- <div class="btnrow"><a class="btn red" href="${esc(mapWalk(h.jp+' '+h.addr))}" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-住"/></svg>走路導航回飯店</a><button class="btn" data-taxi="1">給司機看地址</button></div>
  <div class="facts"><div class="fact">電話<b style="white-space:nowrap">${esc(h.tel)}</b></div><div class="fact">入住<b>${esc(h.cin)}</b></div><div class="fact">退房<b>${esc(h.cout)}</b></div></div>
  <ul>${h.fac.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
  <div class="ame"><b>房間有提供</b><div class="amel">${h.ame.map(a=>`<span>${esc(a)}</span>`).join('')}</div><p>${esc(h.nob)}</p></div>
@@ -655,6 +675,19 @@ function showTaxi(){const i=tonight(),h=HOTELS[i];
  openBig(`${h.jp}\n${h.addr}\nTEL ${h.tel}\n\nこのホテルまでお願いします。`,'請載我到這間飯店');}
 
 const PICS=[
+ [/布朗尼|蒙塔涅/,'<rect x="10" y="20" width="44" height="26" rx="3" fill="#5a3420"/><path d="M10 28h44" stroke="#3a2010" stroke-width="2"/><g fill="#8a5a3a"><circle cx="20" cy="36" r="2"/><circle cx="34" cy="38" r="2"/><circle cx="46" cy="34" r="2"/></g>'],
+ [/薯條/,'<path d="M16 26h32l-4 28H20z" fill="#d9423a"/><g fill="#f2c040"><rect x="20" y="12" width="5" height="18" rx="2"/><rect x="27" y="8" width="5" height="22" rx="2"/><rect x="34" y="11" width="5" height="19" rx="2"/><rect x="41" y="14" width="5" height="16" rx="2"/></g>'],
+ [/雪靴/,'<path d="M18 12h16v30l14 4a6 6 0 0 1 4 6v4H14V16a4 4 0 0 1 4-4z" fill="#c9a06a"/><path d="M18 18h16" stroke="#f4f8fb" stroke-width="4"/><rect x="14" y="52" width="38" height="4" fill="#5a3a1e"/>'],
+ [/鑄鐵鍋|琺瑯/,'<ellipse cx="32" cy="40" rx="22" ry="14" fill="#e2683c"/><ellipse cx="32" cy="28" rx="20" ry="6" fill="#c9533a"/><rect x="28" y="18" width="8" height="6" rx="3" fill="#22304a"/><path d="M8 36h-4M60 36h-4" stroke="#c9533a" stroke-width="5" stroke-linecap="round"/>'],
+ [/羊羹/,'<rect x="22" y="10" width="20" height="44" rx="10" fill="#e8d2a8"/><rect x="24" y="14" width="16" height="10" rx="8" fill="#6a2a2a"/><path d="M32 54v6" stroke="#d9423a" stroke-width="3"/>'],
+ [/胃散/,'<rect x="14" y="16" width="36" height="34" rx="4" fill="#fff" stroke="#2f7fc1" stroke-width="3"/><rect x="14" y="16" width="36" height="10" fill="#2f7fc1"/><g fill="#c9d6e3"><circle cx="24" cy="38" r="4"/><circle cx="36" cy="38" r="4"/></g>'],
+ [/年輪/,'<circle cx="32" cy="34" r="22" fill="#d9a04a"/><circle cx="32" cy="34" r="16" fill="none" stroke="#f2d08a" stroke-width="3"/><circle cx="32" cy="34" r="10" fill="none" stroke="#f2d08a" stroke-width="3"/><circle cx="32" cy="34" r="5" fill="#fff8e6"/>'],
+ [/果凍/,'<path d="M16 26h32l-3 24H19z" fill="#9fcf6a" opacity=".85"/><ellipse cx="32" cy="26" rx="16" ry="4" fill="#bfe68a"/><ellipse cx="28" cy="34" rx="4" ry="6" fill="#fff" opacity=".4"/>'],
+ [/起司歐姆蕾|舒芙蕾/,'<ellipse cx="32" cy="42" rx="22" ry="8" fill="#e0a04a"/><path d="M10 42c0-14 10-22 22-22s22 8 22 22z" fill="#f6d37a"/><path d="M14 34c8-6 28-6 36 0" stroke="#fff3c4" stroke-width="3" fill="none"/>'],
+ [/蒸烤巧克力/,'<ellipse cx="32" cy="42" rx="22" ry="8" fill="#3a2010"/><path d="M10 42c0-14 10-22 22-22s22 8 22 22z" fill="#5a3420"/>'],
+ [/干貝/,'<ellipse cx="22" cy="38" rx="12" ry="8" fill="#e8c98a"/><ellipse cx="42" cy="34" rx="12" ry="8" fill="#d9b070"/><path d="M14 38h16M34 34h16" stroke="#c98a3c" stroke-width="2"/>'],
+ [/哈密瓜/,'<path d="M8 34a24 24 0 0 0 48 0z" fill="#9fcf6a"/><path d="M12 34a20 18 0 0 0 40 0z" fill="#f2a04a"/>'],
+ [/烏賊飯/,'<path d="M22 10c10 0 14 10 12 24l-2 8h-8l-2-8c-2-14 0-24 0-24z" fill="#d9b8a8"/><g fill="#fff"><circle cx="26" cy="28" r="2"/><circle cx="30" cy="34" r="2"/></g><path d="M24 42l-4 14M28 42v14M32 42l4 14" stroke="#c9a090" stroke-width="2.5"/>'],
  [/五島軒|咖哩調理包/,'<rect x="14" y="10" width="36" height="44" rx="4" fill="#c9a03c"/><rect x="18" y="16" width="28" height="18" rx="3" fill="#7a4a1a"/><path d="M20 40h24M20 46h16" stroke="#fff4d0" stroke-width="3"/><circle cx="48" cy="48" r="11" fill="#d9423a"/><path d="M43 43l10 10M53 43 43 53" stroke="#fff" stroke-width="3"/>'],
  [/拉麵、湯咖哩/,'<path d="M6 30h44a22 16 0 0 1-44 0z" fill="#e2683c"/><path d="M10 30c6-6 12 2 18-4s10 2 16-4" stroke="#f6d37a" stroke-width="3" fill="none"/><circle cx="20" cy="26" r="5" fill="#f2c9a0"/><circle cx="48" cy="48" r="11" fill="#d9423a"/><path d="M43 43l10 10M53 43 43 53" stroke="#fff" stroke-width="3"/>'],
  [/雙層起司|起司蛋糕|Catchcake/,'<ellipse cx="32" cy="46" rx="24" ry="8" fill="#e0a04a"/><rect x="8" y="30" width="48" height="16" fill="#f6d37a"/><ellipse cx="32" cy="30" rx="24" ry="8" fill="#fffbe8"/><rect x="8" y="22" width="48" height="8" fill="#fffbe8"/><ellipse cx="32" cy="22" rx="24" ry="8" fill="#fff"/><g fill="#e8c98a"><circle cx="22" cy="21" r="1.5"/><circle cx="34" cy="19" r="1.5"/><circle cx="42" cy="24" r="1.5"/></g>'],
@@ -702,6 +735,8 @@ const PICS=[
  [/歷史/,'<path d="M32 8l6 14 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2z" fill="#8fd3c1" stroke="#2f9e7d" stroke-width="2"/>'],
  [/三麗鷗|限定商品/,'<path d="M14 24h36v30H14z" fill="#f7a8a2"/><path d="M24 24v-6a8 8 0 0 1 16 0v6" stroke="#d9426e" stroke-width="3" fill="none"/><path d="M32 34l3 6h6l-5 4 2 6-6-4-6 4 2-6-5-4h6z" fill="#fff"/>'],
  [/農產品|名產/,'<path d="M10 30h44l-6 24H16z" fill="#c9a06a"/><circle cx="22" cy="26" r="7" fill="#9fcf6a"/><circle cx="34" cy="24" r="8" fill="#f2c040"/><circle cx="45" cy="27" r="6" fill="#e2683c"/>']
+ ,[/脆餅|鹹甜/,'<rect x="10" y="18" width="20" height="20" rx="3" fill="#e8c070" transform="rotate(-8 20 28)"/><rect x="32" y="26" width="20" height="20" rx="3" fill="#f2d08a" transform="rotate(10 42 36)"/><g fill="#c98a3c"><circle cx="18" cy="26" r="1.5"/><circle cx="24" cy="32" r="1.5"/><circle cx="40" cy="34" r="1.5"/><circle cx="46" cy="40" r="1.5"/></g>']
+ ,[/巧克力/,'<rect x="12" y="16" width="40" height="32" rx="3" fill="#6b3a1e"/><path d="M12 27h40M12 37h40M25 16v32M38 16v32" stroke="#4a2410" stroke-width="2"/>']
 ];
 function pic(s){const t=s.n+' '+s.i;for(const [re,g] of PICS)if(re.test(t))return g;return '<rect x="14" y="20" width="36" height="28" rx="4" fill="#f2b632"/><path d="M14 30h36M32 20v28" stroke="#d9423a" stroke-width="4"/>'}
 function shopHTML(s,p){
@@ -711,6 +746,20 @@ function shopHTML(s,p){
  <button class="fav" aria-pressed="${on}" aria-label="加入想買清單" data-k="${esc(key)}"><svg><use href="#i-heart"/></svg></button><div class="acts"><a class="act" href="${esc('https://www.google.com/search?tbm=isch&q='+encodeURIComponent(s.n.replace(/（.*?）/g,'')+' '+s.i.split(/[、，,（]/)[0]))}" target="_blank" rel="noopener" aria-label="看商品照片"><span style="background:#d9426e"><svg><use href="#i-cam"/></svg></span>照片</a><a class="act" href="${esc(mapWalk(s.n+' '+p.n))}" target="_blank" rel="noopener" aria-label="走路路線"><span style="background:#2f9e7d"><svg><use href="#i-route"/></svg></span>路線</a>${s.s?`<a class="act" href="${esc(s.s)}" target="_blank" rel="noopener" aria-label="部落客介紹"><span style="background:#2f7fc1"><svg><use href="#i-blog"/></svg></span>介紹</a>`:''}</div></div>`;
 }
 const TIPS={0:'入境後先上廁所、換好日幣，車程約 1 小時',1:'晚上散步溫泉街很冷，穿厚外套；鬼像前是拍照點',2:'硫磺味重，木棧道結冰要小心慢走',3:'搭纜車上山，山上比山下更冷',4:'企鵝遊行時間看園內公告，提早卡前排',5:'有室內商店和廁所，下雪時可以躲進去',6:'山頂風很大，穿最厚的外套、戴手套帽子',7:'請安靜參觀，贈送的牛奶霜淇淋別忘了領',8:'上展望台看星形城郭，晴天最清楚',9:'中午吃石狩鍋，朝市試吃別吃太飽',10:'北極星列車或洞爺湖遊船二選一，看導遊安排',11:'湖畔晚上很冷，散步記得戴手套',12:'停留時間短，拍完山景就集合',13:'傍晚點燈後最漂亮，冬天約 16:30 天就黑',14:'店很多容易逛過頭，記好集合時間',15:'音樂盒是易碎品，買了建議手提',16:'贈送的咖啡杯可以帶走當紀念',17:'自由逛街，回程按最上面「帶我回飯店」',18:'早上順路看時計台和舊道廳',19:'每人贈送一盒白色戀人',20:'自由購物，注意集合時間別遲到',21:'15:20 起飛，約 13:15 前要到機場'};
+function tileHTML(s,p){
+ const key=p.id+'|'+s.n+'|'+s.i,on=isFav(key),fl=FL[s.f];
+ return `<div class="tile"><div class="ttop"><span class="pic" aria-hidden="true"><svg viewBox="0 0 64 64">${pic(s)}</svg><span class="badge" style="background:${CC[s.c]}"><svg><use href="#i-${esc(s.c)}"/></svg></span></span><button class="fav" aria-pressed="${on}" aria-label="加入想買清單" data-k="${esc(key)}"><svg><use href="#i-heart"/></svg></button></div>
+ <p class="tit">${esc(s.i)}</p><span class="flag ${fl[1]}">${esc(s.c)}・${fl[0]}</span>${s.tip?`<p class="ttip">${esc(s.tip)}</p>`:''}
+ <a class="tph" href="${esc('https://www.google.com/search?tbm=isch&q='+encodeURIComponent(s.n.replace(/（.*?）/g,'')+' '+s.i.split(/[、，,（「]/)[0]))}" target="_blank" rel="noopener"><svg><use href="#i-cam"/></svg>照片</a></div>`;
+}
+function groupHTML(list){
+ const g=new Map();
+ list.forEach(o=>{const k=o.p.id+'|'+o.s.n;if(!g.has(k))g.set(k,{p:o.p,n:o.s.n,k:o.k,items:[]});g.get(k).items.push(o.s)});
+ return [...g.values()].map(G=>{const src=(G.items.find(s=>s.s)||{}).s;
+  return `<div class="sbox"><div class="shead"><div><h4>${esc(G.n)}</h4>${G.k!==undefined?`<span class="muted" style="font-size:15px">${G.k<.05?'就在這':'約 '+km(G.k)}・${esc(G.p.n)}</span>`:''}</div>
+  <div class="acts"><a class="act" href="${esc(mapWalk(G.n.replace(/（.*?）/g,'')+' '+G.p.n))}" target="_blank" rel="noopener" aria-label="走路路線"><span style="background:#2f9e7d"><svg><use href="#i-route"/></svg></span>路線</a>${src?`<a class="act" href="${esc(src)}" target="_blank" rel="noopener" aria-label="部落客介紹"><span style="background:#2f7fc1"><svg><use href="#i-blog"/></svg></span>介紹</a>`:''}</div></div>
+  <div class="tiles">${G.items.map(s=>tileHTML(s,G.p)).join('')}</div></div>`}).join('');
+}
 function tabsHTML(){return DAYS.map((d,i)=>`<button class="day-tab" role="tab" aria-selected="${i===curDay}" data-d="${i}"><b>${esc(d.lab)}</b><small>Day ${i+1}・週${esc(d.wd)}</small></button>`).join('')}
 function renderTabs(){const t=tabsHTML();$('dayTabs').innerHTML=t;$('shopTabs').innerHTML=t}
 function renderDay(){
@@ -734,8 +783,8 @@ function renderShop(){
  $('shopBody').innerHTML=`<div class="cats" role="group" aria-label="分類">${chips}</div>`+(spots.map(p=>{
   const sh=p.shops.filter(s=>curCat==='全部'||s.c===curCat);if(curCat!=='全部'&&!sh.length)return '';
   const open=curCat!=='全部'||openSpots.has(p.id);const cats=[...new Set(p.shops.map(s=>s.c))];
-  let body=`<button class="more" data-open="${p.id}" aria-expanded="${open}"><span class="sname">${esc(p.n)}</span>${cats.map(c=>`<span class="mc" style="background:${CC[c]}">${c}</span>`).join('')}<span class="cnt">${sh.length} 項</span><span class="arr">${open?'▲':'▼'}</span></button>`;
-  if(open)body+=sh.map(s=>shopHTML(s,p)).join('');
+  let body=`<button class="more" data-open="${p.id}" aria-expanded="${open}"><span class="sname">${esc(p.n)}</span>${cats.map(c=>`<span class="mc" style="background:${CC[c]}">${c}</span>`).join('')}<span class="cnt">${new Set(sh.map(s=>s.n)).size} 家・${sh.length} 項</span><span class="arr">${open?'▲':'▼'}</span></button>`;
+  if(open)body+=groupHTML(sh.map(s=>({s,p})));
   return `<div class="sgroup" id="shop-${p.id}">${body}</div>`}).join('')||'<p class="empty">這天沒有這一類的推薦。</p>');
 }
 function renderAll(){renderTabs();renderDay();renderTips();renderShop();renderHotel()}
@@ -753,7 +802,7 @@ function showHere(p,mode,extra){
  let near=[];
  SPOTS.forEach(q=>{const k=dist(p.lat,p.lng,q.lat,q.lng);if(k<3&&q.shops.length)q.shops.forEach(s=>near.push({s,q,k}))});
  near.sort((a,b)=>a.k-b.k);
- $('nearList').innerHTML=near.length?near.slice(0,8).map(o=>shopHTML(o.s,o.q).replace('</h4>',` <span class="muted" style="font-size:16px;font-weight:500">${o.k<.05?'就在這':'約 '+km(o.k)}</span></h4>`)).join(''):'<p class="empty">這附近沒有特別要買的，好好欣賞風景吧！</p>';
+ $('nearList').innerHTML=near.length?groupHTML(near.slice(0,12).map(o=>({s:o.s,p:o.q,k:o.k}))):'<p class="empty">這附近沒有特別要買的，好好欣賞風景吧！</p>';
  $('nearTitle').textContent='你在「'+p.n+'」附近的推薦';
  curDay=p.d;renderAll();
  if(changed){const ar=$('arrive');ar.classList.remove('on');void ar.offsetWidth;ar.textContent=near.length?`附近有 ${near.length} 個推薦，往下看看！`:'這站好好欣賞風景吧！';ar.classList.add('on')}
@@ -817,6 +866,15 @@ $('micBtn').addEventListener('click',()=>{
   r.onerror=()=>{toast('沒聽清楚，請再說一次，或用鍵盤上的麥克風');};
   r.onend=()=>$('micBtn').classList.remove('rec');r.start()}catch(e){$('micBtn').classList.remove('rec');toast('請用 iPhone 鍵盤上的麥克風說話');$('q').focus()}
 });
+
+/* 天氣：每晚 20:00、早上 08:00（日本時間）由後台自動更新 */
+let W={"2026-12-11":{city:"登別",tmax:-0.2,tmin:-5.7,code:75,pop:55,snow:3.22,upd:"2026-12-09T17:18:03Z"},"2026-12-12":{city:"函館",tmax:2.4,tmin:0.1,code:3,pop:53,snow:0,upd:"2026-12-09T17:18:03Z"},"2026-12-13":{city:"洞爺湖",tmax:-0.6,tmin:-2.4,code:3,pop:18,snow:0,upd:"2026-12-09T17:18:03Z"},"2026-12-14":{city:"小樽・札幌",tmax:-4.1,tmin:-8.7,code:73,pop:82,snow:2.73,upd:"2026-12-09T17:18:04Z"},"2026-12-15":{city:"札幌",tmax:-3.2,tmin:-8.6,code:73,pop:84,snow:1.26,upd:"2026-12-09T17:18:04Z"}};
+function wcode(c){if(c===0)return['w-sun','晴天'];if(c<=2)return['w-sunc','晴時多雲'];if(c===3)return['w-cloud','陰天'];if(c===45||c===48)return['w-cloud','起霧'];if(c>=71&&c<=77||c===85||c===86)return['w-snow',c>=75||c===86?'大雪':'下雪'];if(c>=51&&c<=67||c>=80&&c<=82)return['w-cloud','有雨'];if(c>=95)return['w-cloud','雷雨'];return['w-cloud','多雲']}
+function fmtUpd(s){try{const d=new Date(new Date(s).getTime()+9*3600000);return (d.getUTCMonth()+1)+'/'+d.getUTCDate()+' '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')}catch(e){return ''}}
+function applyW(){DAYS.forEach(d=>{const w=W[d.date];if(!w)return;const [ic,tx]=wcode(+w.code);d.wx=ic;d.wxt=tx;d.temp=Math.round(w.tmax)+'° / '+Math.round(w.tmin)+'°';
+ const sn=+w.snow>0.2?`，預計積雪約 ${Math.round(+w.snow)} 公分`:'';d.wxn=`${w.city}預報：降水機率 ${w.pop}%${sn}。${d.wtip}（日本時間 ${fmtUpd(w.upd)} 更新）`})}
+applyW();
+async function loadW(){try{const c=sbCfg();const r=await fetch(c.url+'/rest/v1/trip_weather?select=*',{headers:{apikey:c.key,Authorization:'Bearer '+c.key}});if(!r.ok)return;const rows=await r.json();rows.forEach(x=>{W[x.date]={city:x.city,tmax:+x.tmax,tmin:+x.tmin,code:+x.code,pop:x.pop,snow:+x.snow,upd:x.updated_at}});applyW();renderDay()}catch(e){}}
 
 /* 群組 */
 const sbCfg=()=>({url:CONFIG.supabaseUrl,key:CONFIG.supabaseKey});
@@ -967,7 +1025,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('big').classList.r
 function route(){const m=location.hash.match(/^#s(\d+)$/);if(m&&SPOTS[+m[1]]){showHere(SPOTS[+m[1]],'捷徑開啟','由 iPhone 捷徑自動打開的景點。');return true}if(/^#join-/.test(location.hash)){renderGroup();$('grpCard').scrollIntoView()}return false}
 window.addEventListener('hashchange',route);
 
-renderAll();renderGroup();renderCart();renderPhr();renderPhoto();
+renderAll();renderGroup();renderCart();renderPhr();renderPhoto();loadW();
 if(!route())gps();
 if(grp){loadGroup(true);setInterval(()=>{if(document.visibilityState==='visible')loadGroup(true)},20000)}
 }
