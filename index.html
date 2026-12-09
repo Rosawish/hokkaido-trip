@@ -783,13 +783,22 @@ $('quick').innerHTML=QUICK.map(q=>`<a href="${esc(mapSearch(q[1]))}" target="_bl
 $('quick').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.href=mapSearch(a.dataset.q)});
 function localMatch(t){for(const [re,q] of KW)if(re.test(t))return q;return ''}
 function answer(txt,q){$('aiOut').innerHTML=esc(txt)+(q?`<div class="btnrow"><a class="btn red" href="${esc(mapSearch(q))}" target="_blank" rel="noopener">在 Google 地圖找「${esc(q)}」</a></div>`:'')}
+function aiPayload(t,p){
+ const base=p||SPOTS.find(s=>s.d===curDay);
+ const near=SPOTS.filter(q=>q.shops.length&&(q.d===base.d||dist(base.lat,base.lng,q.lat,q.lng)<5));
+ near.sort((a,b)=>dist(base.lat,base.lng,a.lat,a.lng)-dist(base.lat,base.lng,b.lat,b.lng));
+ const ctx=near.flatMap(q=>q.shops.map(s=>`${q.n}｜${s.n}：${s.i}（${s.c}，${FL[s.f][0]}${s.tip?'，'+s.tip:''}）`)).join('\n').slice(0,3000);
+ const plan=SPOTS.filter(s=>s.d===base.d).map(s=>s.t+' '+s.n).join('、');
+ const ht=HOTELS[tonight()];
+ return {q:t.slice(0,300),spot:p?p.n:'',ctx,plan,hotel:ht?ht.zh+'（'+ht.addr+'）':'今晚搭機回台灣'};
+}
 async function ask(){
  const t=$('q').value.trim();if(!t){answer('先打字或按麥克風說說看想找什麼。');return}
  if(/飯店|旅館|回去住/.test(t)){const h=HOTELS[tonight()];answer('今晚住 '+(h?h.zh:'台灣的家')+'，按下面導航回去。');if(h)$('aiOut').insertAdjacentHTML('beforeend',`<div class="btnrow"><a class="btn red" href="${esc(mapWalk(h.jp+' '+h.addr))}" target="_blank" rel="noopener">走路導航回飯店</a></div>`);return}
  const lq=localMatch(t),c=sbCfg();
  const p=hereId!==null?SPOTS[hereId]:null;
  $('aiOut').textContent='思考中…';
- try{const r=await fetch(c.url+'/functions/v1/trip-ai',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key,apikey:c.key},body:JSON.stringify({q:t.slice(0,300),spot:p?p.n:''})});
+ try{const r=await fetch(c.url+'/functions/v1/trip-ai',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key,apikey:c.key},body:JSON.stringify(aiPayload(t,p))});
   const j=await r.json();if(!r.ok||!j.reply)throw new Error(j.error||'no reply');
   answer(j.reply,j.map_query||'');
  }catch(e){answer(lq?'幫你在地圖上找附近的「'+lq+'」：':'先直接用你的話在地圖上搜尋：',lq||t)}
