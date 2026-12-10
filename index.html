@@ -276,6 +276,7 @@ a{color:var(--sky)}
 .photopick img{max-width:100%;max-height:220px;border-radius:10px}
 .cart .thumb{float:right;margin:0 0 4px 8px}
 .cart .thumb img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:2px solid var(--line)}
+.michint{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:light-dark(#fde0de,#552624);color:var(--red);font-weight:700;font-size:16px}
 .empty{font-size:16px;color:var(--soft);font-style:italic}
 </style>
 
@@ -484,6 +485,7 @@ body{padding-bottom:40px}
   <input id="q" type="text" placeholder="直接問：附近有沒有小七？" aria-label="想找什麼">
   <button class="mic" id="micBtn" aria-label="用說的"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
  </div>
+ <p class="michint" id="micHint" hidden>正在聽…說完停 3 秒會自動送出，或再按一次紅色麥克風</p>
  <div class="btnrow"><button class="btn pri" id="ask">幫我找</button></div>
  <div class="answer" id="aiOut" aria-live="polite"></div>
  <p class="qlab">常找的地方</p>
@@ -874,6 +876,7 @@ function aiPayload(t,p){
  return {q:t.slice(0,300),spot:p?p.n:'',ctx,plan,hotel:ht?ht.zh+'（'+ht.addr+'）':'今晚搭機回台灣'};
 }
 async function ask(){
+ if(rec)stopRec(false);
  const t=$('q').value.trim();if(!t){answer('先打字或按麥克風說說看想找什麼。');return}
  if(/飯店|旅館|回去住/.test(t)){const h=HOTELS[tonight()];answer('今晚住 '+(h?h.zh:'台灣的家')+'，按下面導航回去。');if(h)$('aiOut').insertAdjacentHTML('beforeend',`<div class="btnrow"><a class="btn red" href="${esc(mapWalk(h.jp+' '+h.addr))}" target="_blank" rel="noopener">走路導航回飯店</a></div>`);return}
  const lq=localMatch(t),c=sbCfg();
@@ -886,14 +889,22 @@ async function ask(){
 }
 $('ask').addEventListener('click',ask);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+let rec=null,recTimer=null,recFinal='';
+function stopRec(send){clearTimeout(recTimer);if(rec){const r=rec;rec=null;try{r.stop()}catch(e){}}$('micBtn').classList.remove('rec');$('micBtn').setAttribute('aria-label','用說的');$('micHint').hidden=true;if(send&&$('q').value.trim())ask()}
 $('micBtn').addEventListener('click',()=>{
+ if(rec){stopRec(true);return}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){toast('這裡不能直接錄音，請點輸入框，用 iPhone 鍵盤上的麥克風說話');$('q').focus();return}
- try{const r=new SR();r.lang='zh-TW';r.interimResults=false;$('micBtn').classList.add('rec');
-  r.onresult=e=>{$('q').value=e.results[0][0].transcript;ask()};
-  r.onerror=()=>{toast('沒聽清楚，請再說一次，或用鍵盤上的麥克風');};
-  r.onend=()=>$('micBtn').classList.remove('rec');r.start()}catch(e){$('micBtn').classList.remove('rec');toast('請用 iPhone 鍵盤上的麥克風說話');$('q').focus()}
+ try{const r=new SR();rec=r;recFinal='';r.lang='zh-TW';r.interimResults=true;r.continuous=true;
+  $('micBtn').classList.add('rec');$('micBtn').setAttribute('aria-label','說完了，送出');$('micHint').hidden=false;$('q').value='';
+  const arm=()=>{clearTimeout(recTimer);recTimer=setTimeout(()=>stopRec(true),3500)};
+  r.onresult=e=>{let interim='';for(let k=e.resultIndex;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)recFinal+=t;else interim+=t}$('q').value=recFinal+interim;arm()};
+  r.onerror=ev=>{if(ev.error==='no-speech'||ev.error==='aborted')return;stopRec(false);toast('沒聽清楚，請再按一次麥克風，或用鍵盤上的麥克風')};
+  r.onend=()=>{if(rec===r){try{r.start()}catch(e){stopRec(true)}}};
+  r.start();recTimer=setTimeout(()=>stopRec(true),8000)}
+ catch(e){stopRec(false);toast('請用 iPhone 鍵盤上的麥克風說話');$('q').focus()}
 });
+
 
 /* 天氣：每晚 20:00、早上 08:00（日本時間）由後台自動更新 */
 let W={"2026-12-11":{city:"登別",tmax:-0.2,tmin:-5.7,code:75,pop:55,snow:3.22,upd:"2026-12-09T17:18:03Z"},"2026-12-12":{city:"函館",tmax:2.4,tmin:0.1,code:3,pop:53,snow:0,upd:"2026-12-09T17:18:03Z"},"2026-12-13":{city:"洞爺湖",tmax:-0.6,tmin:-2.4,code:3,pop:18,snow:0,upd:"2026-12-09T17:18:03Z"},"2026-12-14":{city:"小樽・札幌",tmax:-4.1,tmin:-8.7,code:73,pop:82,snow:2.73,upd:"2026-12-09T17:18:04Z"},"2026-12-15":{city:"札幌",tmax:-3.2,tmin:-8.6,code:73,pop:84,snow:1.26,upd:"2026-12-09T17:18:04Z"}};
@@ -1058,7 +1069,7 @@ $('addForm').addEventListener('submit',async e=>{e.preventDefault();const name=$
  finally{btn.disabled=false}});
 /* AI 小幫手面板 */
 function openAI(){$('aiBg').hidden=false;$('aiSheet').hidden=false;setTimeout(()=>{try{$('q').focus()}catch(e){}},300)}
-function closeAI(){$('aiBg').hidden=true;$('aiSheet').hidden=true}
+function closeAI(){if(rec)stopRec(false);$('aiBg').hidden=true;$('aiSheet').hidden=true}
 $('aiBtn').addEventListener('click',openAI);$('aiClose').addEventListener('click',closeAI);$('aiBg').addEventListener('click',closeAI);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAI()});
 $('taxiBtn').addEventListener('click',showTaxi);
