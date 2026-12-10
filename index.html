@@ -262,6 +262,15 @@ a{color:var(--sky)}
 .tile .flag{align-self:flex-start;font-size:14px}
 .tph{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:2px 10px;border-radius:99px;background:#d9426e;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
 .tph svg{width:18px;height:18px}
+.fabb.ai{background:#2f7fc1;color:#fff}
+.shbg{position:fixed;inset:0;background:#0007;z-index:18}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:19;max-height:86vh;overflow:auto;background:var(--paper);border-radius:20px 20px 0 0;padding:18px max(16px,env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px #0005;animation:up .3s ease}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet .shhead{display:flex;justify-content:space-between;align-items:center}
+.sheet h2{font-size:24px}
+.shx{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-size:20px;font-weight:700}
+.qlab{margin:14px 0 0;font-weight:800;font-size:17px}
+@media(min-width:700px){.sheet{left:50%;right:auto;width:640px;transform:translateX(-50%);border-radius:20px;bottom:20px}@keyframes up{from{opacity:0}}}
 .empty{font-size:16px;color:var(--soft);font-style:italic}
 </style>
 
@@ -393,20 +402,7 @@ body{padding-bottom:40px}
  <div class="btnrow"><button class="btn" id="copyCart">複製清單</button><button class="btn" id="syncBtn" hidden>重新整理</button></div>
 </section>
 </div>
-<div class="wrap">
-<section class="card finder">
- <span class="tape"></span>
- <h2>附近有沒有…？</h2>
- <p class="muted">點一下就用 Google 地圖找你附近的店，選好店按「路線」就會帶你走過去。</p>
- <div class="quick" id="quick"></div>
- <div class="askrow">
-  <input id="q" type="text" placeholder="直接問：附近有沒有小七？" aria-label="想找什麼">
-  <button class="mic" id="micBtn" aria-label="用說的"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
- </div>
- <div class="btnrow"><button class="btn pri" id="ask">幫我找</button></div>
- <div class="answer" id="aiOut" aria-live="polite"></div>
-</section>
-</div>
+
 <div class="wrap">
 <section class="card">
  <span class="tape"></span>
@@ -463,7 +459,22 @@ body{padding-bottom:40px}
 </section>
 </div>
 
+<div class="shbg" id="aiBg" hidden></div>
+<div class="sheet" id="aiSheet" role="dialog" aria-modal="true" aria-label="問問小幫手" hidden>
+ <div class="shhead"><h2>問問小幫手</h2><button class="shx" id="aiClose" aria-label="關閉">✕</button></div>
+ <p class="muted">直接問，或點下面的按鈕找附近的店；選好店會用 Google 地圖帶你走過去。</p>
+ <div class="askrow">
+  <input id="q" type="text" placeholder="直接問：附近有沒有小七？" aria-label="想找什麼">
+  <button class="mic" id="micBtn" aria-label="用說的"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+ </div>
+ <div class="btnrow"><button class="btn pri" id="ask">幫我找</button></div>
+ <div class="answer" id="aiOut" aria-live="polite"></div>
+ <p class="qlab">常找的地方</p>
+ <div class="quick" id="quick"></div>
+
+</div>
 <div class="fab" role="group" aria-label="小幫手">
+ <button class="fabb ai" id="aiBtn" aria-label="問問小幫手" title="問問小幫手"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/><text x="12" y="12.6" text-anchor="middle" font-size="7.5" font-weight="900" fill="#2f7fc1" font-family="Arial,sans-serif">AI</text></svg><span class="fabl">問小幫手</span></button>
  <button class="fabb" id="taxiBtn" aria-label="給司機看地址" title="給司機看地址"><svg viewBox="0 0 24 24"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="11" width="18" height="6" rx="2" fill="currentColor"/><circle cx="7" cy="17.5" r="2" fill="currentColor"/><circle cx="17" cy="17.5" r="2" fill="currentColor"/><rect x="9.5" y="2.5" width="5" height="2.5" rx=".8" fill="currentColor"/></svg><span class="fabl">給司機看</span></button>
  <a class="fabb home" id="goHotel" href="#" target="_blank" rel="noopener" aria-label="帶我回飯店" title="帶我回飯店"><svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v10h5v-6h4v6h5V11h3z" fill="currentColor"/></svg><span class="fabl" id="goHotelTxt">回飯店</span></a>
 </div>
@@ -1012,6 +1023,11 @@ document.addEventListener('click',async e=>{
 $('dayTabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){curDay=Math.max(0,Math.min(4,curDay+(e.key==='ArrowRight'?1:-1)));renderAll();$('dayTabs').children[curDay].focus();$('dayTabs').children[curDay].scrollIntoView({inline:'center',block:'nearest'})}});
 $('gpsBtn').addEventListener('click',gps);
 $('timeBtn').addEventListener('click',byTime);
+/* AI 小幫手面板 */
+function openAI(){$('aiBg').hidden=false;$('aiSheet').hidden=false;setTimeout(()=>{try{$('q').focus()}catch(e){}},300)}
+function closeAI(){$('aiBg').hidden=true;$('aiSheet').hidden=true}
+$('aiBtn').addEventListener('click',openAI);$('aiClose').addEventListener('click',closeAI);$('aiBg').addEventListener('click',closeAI);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAI()});
 $('taxiBtn').addEventListener('click',showTaxi);
 {const f=document.querySelector('.fab');f.classList.add('hint');setTimeout(()=>f.classList.remove('hint'),4000)}
 $('syncBtn').addEventListener('click',()=>loadGroup());
