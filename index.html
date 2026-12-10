@@ -114,9 +114,6 @@ a{color:var(--sky)}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .btn.pri{background:var(--mus);color:#22304a;border-color:#22304a;box-shadow:3px 3px 0 #22304a}
 .btn.red{background:var(--red);color:#fff;border-color:#22304a;box-shadow:3px 3px 0 #22304a}
-.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,180%);width:min(92vw,480px);background:var(--ink);color:var(--paper);padding:14px 18px;border-radius:16px;z-index:9;transition:transform .45s cubic-bezier(.2,1.4,.4,1);box-shadow:0 12px 30px #0005}
-.toast.on{transform:translate(-50%,0)}
-.toast b{color:var(--mus)}
 </style>
 
 <style>
@@ -271,6 +268,14 @@ a{color:var(--sky)}
 .shx{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-size:20px;font-weight:700}
 .qlab{margin:14px 0 0;font-weight:800;font-size:17px}
 @media(min-width:700px){.sheet{left:50%;right:auto;width:640px;transform:translateX(-50%);border-radius:20px;bottom:20px}@keyframes up{from{opacity:0}}}
+.addbtn{margin-top:12px;width:100%;justify-content:center}
+.addform{margin-top:12px;padding:14px;border-radius:14px;border:2px dashed var(--mus);display:grid;gap:6px}
+.addform label{font-size:16px;color:var(--soft);font-weight:700}
+.addform input{min-height:48px;font:18px inherit;font-family:inherit;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.photopick{display:grid;place-items:center;min-height:96px;border-radius:12px;border:2px dashed var(--line);background:var(--paper);cursor:pointer;color:var(--ink)!important;font-size:18px!important}
+.photopick img{max-width:100%;max-height:220px;border-radius:10px}
+.cart .thumb{float:right;margin:0 0 4px 8px}
+.cart .thumb img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:2px solid var(--line)}
 .empty{font-size:16px;color:var(--soft);font-style:italic}
 </style>
 
@@ -399,6 +404,18 @@ body{padding-bottom:40px}
  <h2>家庭群組・想買清單</h2>
  <div id="grpBody"></div>
  <ul class="cart" id="cart"></ul>
+ <button class="btn pri addbtn" id="addOpen">＋ 自己新增想買的東西</button>
+ <form class="addform" id="addForm" hidden>
+  <label for="addName">商品名稱（必填）</label>
+  <input id="addName" maxlength="60" placeholder="例如：哈密瓜牛奶糖" required>
+  <label for="addShop">在哪裡看到的（可不填）</label>
+  <input id="addShop" maxlength="60" placeholder="例如：狸小路唐吉訶德 2 樓">
+  <label>照片（可不填，拍下來家人才知道長怎樣）</label>
+  <label class="photopick" for="addPhoto"><span id="photoTxt">📷 拍照或選照片</span><img id="photoPrev" alt="" hidden></label>
+  <input id="addPhoto" type="file" accept="image/*" hidden>
+  <div class="btnrow"><button class="btn pri" type="submit" id="addSave">加入清單</button><button class="btn" type="button" id="addCancel">取消</button></div>
+  <p class="muted" id="addMsg"></p>
+ </form>
  <div class="btnrow"><button class="btn" id="copyCart">複製清單</button><button class="btn" id="syncBtn" hidden>重新整理</button></div>
 </section>
 </div>
@@ -910,7 +927,7 @@ function renderGroup(){
   <input id="gCode" placeholder="或輸入 6 碼邀請碼加入" maxlength="6" style="text-transform:uppercase"><button class="btn" id="joinBtn">加入</button>`}</div>`;
 }
 function renderCart(){
- if(grp){$('cart').innerHTML=items.length?items.map(it=>`<li class="${it.bought?'done':''}"><button class="chk" data-buy="${it.id}" aria-pressed="${!!it.bought}" aria-label="買好了">✓</button><span class="txt"><b>${esc(it.label)}</b><br><span class="who">${esc(it.spot)}｜${esc(it.added_by)} 想買${it.bought?'｜'+esc(it.bought_by)+' 已買':''}</span></span><button class="del" data-del="${it.id}">移除</button></li>`).join(''):'<li class="empty">清單是空的，到上方「購物建議」按愛心</li>';return}
+ if(grp){$('cart').innerHTML=items.length?items.map(it=>`<li class="${it.bought?'done':''}${it.photo_url?' hasph':''}"><button class="chk" data-buy="${it.id}" aria-pressed="${!!it.bought}" aria-label="買好了">✓</button><span class="txt">${it.photo_url?`<a class="thumb" href="${esc(it.photo_url)}" target="_blank" rel="noopener"><img src="${esc(it.photo_url)}" alt="${esc(it.label)} 的照片" loading="lazy"></a>`:''}<b>${esc(it.label)}</b><br><span class="who">${it.spot?esc(it.spot)+'｜':''}${esc(it.added_by)} ${String(it.k||'').startsWith('custom|')?'新增':'想買'}${it.bought?'｜'+esc(it.bought_by)+' 已買':''}</span></span><button class="del" data-del="${it.id}">移除</button></li>`).join(''):'<li class="empty">清單是空的，到上方「購物建議」按愛心，或按下面「自己新增」</li>';return}
  $('cart').innerHTML=favs.length?favs.map(k=>{const [pid,n,i]=k.split('|');const p=SPOTS[+pid];return `<li><span></span><span class="txt"><b>${esc(n)}</b>｜${esc(i)}<br><span class="who">${esc(p?p.n:'')}</span></span><button class="del" data-k="${esc(k)}">移除</button></li>`}).join(''):'<li class="empty">還沒有收藏，到上方「購物建議」按愛心</li>';
 }
 async function loadGroup(quiet){if(!grp)return;
@@ -1023,6 +1040,22 @@ document.addEventListener('click',async e=>{
 $('dayTabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){curDay=Math.max(0,Math.min(4,curDay+(e.key==='ArrowRight'?1:-1)));renderAll();$('dayTabs').children[curDay].focus();$('dayTabs').children[curDay].scrollIntoView({inline:'center',block:'nearest'})}});
 $('gpsBtn').addEventListener('click',gps);
 $('timeBtn').addEventListener('click',byTime);
+/* 自己新增（可附照片） */
+let photoBlob=null;
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const m=1024,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('壓縮失敗')),'image/jpeg',0.72)};img.onerror=()=>rej(new Error('讀不到這張照片'));img.src=u})}
+$('addOpen').addEventListener('click',()=>{if(!grp){toast('要先建立或加入家庭群組，家人才看得到');$('grpBody').scrollIntoView({block:'center'});return}$('addForm').hidden=false;$('addOpen').hidden=true;$('addName').focus()});
+$('addCancel').addEventListener('click',()=>{$('addForm').hidden=true;$('addOpen').hidden=false;$('addForm').reset();photoBlob=null;$('photoPrev').hidden=true;$('photoTxt').hidden=false;$('addMsg').textContent=''});
+$('addPhoto').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{photoBlob=await shrink(f);$('photoPrev').src=URL.createObjectURL(photoBlob);$('photoPrev').hidden=false;$('photoTxt').hidden=true}catch(er){photoBlob=null;toast(er.message)}});
+$('addForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('addName').value.trim(),shop=$('addShop').value.trim();if(!name){$('addName').focus();return}
+ const btn=$('addSave');btn.disabled=true;$('addMsg').textContent=photoBlob?'照片上傳中…':'加入中…';
+ try{let url=null;const c=sbCfg();
+  if(photoBlob){const path=grp.code+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+   const r=await fetch(c.url+'/storage/v1/object/trip-photos/'+path,{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+c.key,'Content-Type':'image/jpeg'},body:photoBlob});
+   if(!r.ok)throw new Error('照片上傳失敗');url=c.url+'/storage/v1/object/public/trip-photos/'+path}
+  const row=await sb('trip_items',{method:'POST',body:JSON.stringify({code:grp.code,k:'custom|'+Date.now(),label:name,spot:shop,added_by:grp.me,photo_url:url})});
+  items.push(row[0]);renderCart();$('addCancel').click();toast('已加入，全家都看得到了')}
+ catch(er){$('addMsg').textContent=(er.message||'失敗')+'，請確認網路後再試一次'}
+ finally{btn.disabled=false}});
 /* AI 小幫手面板 */
 function openAI(){$('aiBg').hidden=false;$('aiSheet').hidden=false;setTimeout(()=>{try{$('q').focus()}catch(e){}},300)}
 function closeAI(){$('aiBg').hidden=true;$('aiSheet').hidden=true}
