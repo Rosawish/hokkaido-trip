@@ -277,6 +277,8 @@ a{color:var(--sky)}
 .cart .thumb{float:right;margin:0 0 4px 8px}
 .cart .thumb img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:2px solid var(--line)}
 .michint{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:light-dark(#fde0de,#552624);color:var(--red);font-weight:700;font-size:16px}
+.busno{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:10px;background:var(--mus);color:#22304a;font-weight:800;font-size:17px}
+.busno b{font-size:22px;letter-spacing:.08em}
 .empty{font-size:16px;color:var(--soft);font-style:italic}
 </style>
 
@@ -467,6 +469,7 @@ body{padding-bottom:40px}
  <span class="tape y"></span>
  <h2 style="font-size:26px">重要聯絡</h2>
  <ul class="list">
+  <li><b>遊覽車車號：1667</b>（每天固定同一台，找車時看車頭或車窗上的號碼）</li>
   <li>導遊 賴榮立：日本 <span style="white-space:nowrap">090-9802-9887</span>｜台灣 <span style="white-space:nowrap">0988-245-650</span></li>
   <li>大興緊急聯絡：上班 <span style="white-space:nowrap">(02)2567-1076</span>｜晚上 <span style="white-space:nowrap">0933-906-538</span></li>
   <li>日本緊急電話：救護車・火災 <b>119</b>｜警察 <b>110</b></li>
@@ -644,7 +647,8 @@ const KW=[[/7.?11|小七|seven|セブン/i,'セブンイレブン'],[/全家|fam
 const PHR={
  '購物':[['日本語が話せません。これを見てください。','我不會說日文，請看這個'],['これはありますか？','請問有這個嗎？（搭配商品照片）'],['試食できますか？','可以試吃嗎？'],['これには肉が入っていますか？','這個裡面有肉嗎？（台灣海關禁止肉製品）'],['常温で何日持ちますか？','常溫可以放幾天？'],['免税できますか？','可以免稅嗎？'],['お土産用の小分け袋を、箱の数だけいただけますか？','請給我送禮用的小袋子，跟盒數一樣多'],['飛行機に持ち込めますか？','這個可以帶上飛機嗎？'],['カードで払えますか？','可以刷卡嗎？']],
  '飯店':[['テレビがつきません。','電視打不開'],['お湯が出ません。','沒有熱水'],['エアコン（暖房）が効きません。','暖氣不熱'],['氷はありますか？','請問有冰塊嗎？'],['タオルをもう一枚ください。','請再給我一條毛巾'],['加湿器を貸していただけますか？','可以借我加濕器嗎？'],['鍵を部屋に置いたまま、ドアが閉まってしまいました。','我把鑰匙鎖在房間裡了'],['トイレの水が流れません。','馬桶沒辦法沖水'],['Wi-Fiのパスワードを教えてください。','請告訴我 Wi-Fi 密碼'],['大浴場は何時まで入れますか？','大浴場開到幾點？'],['明日の朝食は何時からですか？','明天早餐幾點開始？'],['荷物を預かってもらえますか？','可以幫我寄放行李嗎？'],['体調が悪いです。医者を呼んでください。','我身體不舒服，請幫我叫醫生']],
- '交通・求助':[['このホテルまでお願いします。','請載我到這間飯店（搭配「給司機看地址」）'],['ここはどこですか？','這裡是哪裡？'],['道に迷いました。','我迷路了'],['近くにコンビニはありますか？','附近有便利商店嗎？'],['トイレはどこですか？','請問廁所在哪裡？'],['ツアーバスの乗り場はどこですか？','請問遊覽車上車的地方在哪裡？'],['ツアーのグループとはぐれました。この番号のガイドに電話していただけますか？090-9802-9887','我跟旅行團走散了，可以幫我打這支電話給導遊嗎？090-9802-9887'],['救急車を呼んでください。','請幫我叫救護車']]
+ '交通・求助':[['このホテルまでお願いします。','請載我到這間飯店（搭配「給司機看地址」）'],['ここはどこですか？','這裡是哪裡？'],['道に迷いました。','我迷路了'],['近くにコンビニはありますか？','附近有便利商店嗎？'],['トイレはどこですか？','請問廁所在哪裡？'],['ツアーバスの乗り場はどこですか？','請問遊覽車上車的地方在哪裡？'],
+ ['1667 番の観光バスを探しています。','我在找車號 1667 的遊覽車'],['ツアーのグループとはぐれました。この番号のガイドに電話していただけますか？090-9802-9887','我跟旅行團走散了，可以幫我打這支電話給導遊嗎？090-9802-9887'],['救急車を呼んでください。','請幫我叫救護車']]
 };
 const SQL=`create table trip_groups(code text primary key, name text, owner text, created_at timestamptz default now());
 create table trip_members(id bigint generated always as identity primary key, code text references trip_groups(code) on delete cascade, name text, role text default 'member', created_at timestamptz default now());
@@ -796,6 +800,7 @@ function renderDay(){
  const d=DAYS[curDay],h=HOTELS[curDay],spots=SPOTS.filter(p=>p.d===curDay);
  $('dayBody').innerHTML=`${d.fl?`<div class="ticket"><b>${esc(d.fl[0])}</b><span style="white-space:pre-line">${esc(d.fl[1])}</span></div>`:''}
  <div class="dayhead"><div><h2>${esc(d.title)}</h2>
+ <div class="busno">遊覽車 <b>1667</b></div>
  <div class="meta"><span>住宿 <b>${esc(h?h.zh:'台北 溫暖的家')}</b></span>${h?`<span style="white-space:nowrap">☎ ${esc(h.tel)}</span>`:''}</div></div>
  <div class="wx" aria-label="天氣"><svg><use href="#${d.wx}"/></svg><b>${esc(d.temp)}</b><span>${esc(d.wxt)}</span></div></div>
  <p class="wxnote">${esc(d.wxn)} <a href="${esc(d.wxl)}" target="_blank" rel="noopener">看最新預報</a></p>
@@ -875,7 +880,7 @@ function aiPayload(t,p){
  const ht=HOTELS[tonight()];
  const trip=DAYS.map((d,i)=>`第${i+1}天 ${d.lab}：`+SPOTS.filter(s=>s.d===i).map(s=>s.t+' '+s.n).join('、')+`｜住 ${HOTELS[i]?HOTELS[i].zh:'回台灣'}`).join('\n');
  const allctx=SPOTS.filter(q=>q.shops.length).map(q=>q.n+'：'+q.shops.map(s=>`${s.n}「${s.i}」(${FL[s.f][0]})`).join('；')).join('\n').slice(0,7000);
- return {q:t.slice(0,300),spot:p?p.n:'',ctx,plan,trip,allctx,hotel:ht?ht.zh+'（'+ht.addr+'）':'今晚搭機回台灣'};
+ return {q:t.slice(0,300),spot:p?p.n:'',ctx,plan,trip:'遊覽車車號 1667（五天固定）\n'+trip,allctx,hotel:ht?ht.zh+'（'+ht.addr+'）':'今晚搭機回台灣'};
 }
 async function ask(){
  if(rec)stopRec(false);
